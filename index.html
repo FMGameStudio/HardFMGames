@@ -1,202 +1,544 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>FM Game Studio</title>
-    <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FM Game Studio | Beyond The Limits</title>
+<meta name="description" content="HardFMGames (FM Game Studio): estudio independiente que desarrolla Beyond The Limits, un juego de mundo abierto en Beyond City.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<script>
+/* ============================================================================
+   HARDFMGAMES  ·  Todo lo que tienes que editar está en este bloque.
+   ----------------------------------------------------------------------------
+   - Textos en dos idiomas: { es: "...", en: "..." }. Si falta el inglés, se
+     muestra el español.
+   - Un enlace vacío ("") no se muestra.
+   - Las imágenes van en la carpeta img/ (en .jpg, para que cargue rápido).
+   - Para agregar una diapositiva, lugar, video, vacante o novedad: copia uno
+     completo, de { a }, y cambia sus datos.
+   ========================================================================== */
+
+const ESTUDIO = {
+  nombre: "HardFMGames",
+  logo: "img/logo.png",
+  steam: "https://store.steampowered.com/app/3522660/Beyond_The_Limits/",
+  itchEmbed: "https://itch.io/embed/4141990?bg_color=000000&fg_color=ffffff&link_color=3270e1&border_color=000000",
+  formspree: "https://formspree.io/f/xnnzdgdg",
+  correo: "",                                   // si quieres mostrar un correo de contacto
+  redes: [
+    { nombre: "YouTube", url: "" },
+    { nombre: "Instagram", url: "" },
+    { nombre: "TikTok", url: "" }
+  ],
+  // El aviso de privacidad que usas en Google Play. ¡No borres privacidad.html!
+  privacidad: { texto: { es: "Aviso de Privacidad de MathBlazeQuiz", en: "MathBlazeQuiz Privacy Policy" }, url: "privacidad.html" }
+};
+
+// El carrusel de arriba. boton.video = abre ese video; boton.url = va a ese enlace.
+const PORTADA = [
+  {
+    ceja: "Beyond The Limits",
+    titulo: { es: "Bienvenido a Beyond City", en: "Welcome to Beyond City" },
+    texto: { es: "", en: "" },
+    fondo: "img/fondo.jpg", logo: "img/logo-juego.png", color: "#ffb866",
+    botones: [
+      { texto: { es: "Comprar en Steam", en: "Buy on Steam" }, url: "https://store.steampowered.com/app/3522660/Beyond_The_Limits/", steam: true },
+      { texto: { es: "Ver tráiler", en: "Watch trailer" }, video: "https://youtu.be/kIFJM-qSEeo" }
+    ]
+  },
+  {
+    ceja: "Beyond The Limits",
+    titulo: { es: "Mira el tráiler oficial", en: "Watch the official trailer" },
+    texto: { es: "", en: "" },
+    fondo: "img/fondo-portada.jpg", logo: "", color: "#ff9ad5",
+    botones: [
+      { texto: { es: "Ver tráiler", en: "Watch trailer" }, video: "https://youtu.be/kIFJM-qSEeo" },
+      { texto: { es: "Ver gameplay", en: "Watch gameplay" }, video: "https://youtu.be/mKuvIe1vjfg" }
+    ]
+  },
+  {
+    ceja: "Beyond City",
+    titulo: { es: "Visita Beyond City", en: "Visit Beyond City" },
+    texto: {
+      es: "Una magnífica y verde urbe, conectada con la naturaleza… pero no te dejes engañar.",
+      en: "A magnificent green metropolis, connected to nature… but don't be fooled."
+    },
+    fondo: "img/fondo1.jpg", logo: "", color: "#ffd27a",
+    botones: [{ texto: { es: "Descubre los lugares", en: "Explore the city" }, url: "#locations" }]
+  },
+  {
+    ceja: "HardFMGames",
+    titulo: { es: "Únete al equipo", en: "Join the team" },
+    texto: {
+      es: "Buscamos artistas, animadores y programadores para seguir construyendo Beyond The Limits.",
+      en: "We're looking for artists, animators and programmers to keep building Beyond The Limits."
+    },
+    fondo: "img/fondo2.jpg", logo: "", color: "#ffa64d",
+    botones: [
+      { texto: { es: "Ver vacantes", en: "See open roles" }, url: "#jobs" },
+      { texto: { es: "Contacto", en: "Contact" }, url: "#contact" }
+    ]
+  }
+];
+
+const JUEGO = {
+  titulo: "Beyond The Limits",
+  logo: "img/logo-juego.png",
+  etiqueta: { es: "Nuestro juego", en: "Our game" },
+  fondo: "img/portada.jpg",
+  color: "#ffb866",
+  historia: {
+    es: "Un joven ciudadano, cansado del cruel mundo real, decide adentrarse en el mundo criminal, convencido de que encontrará una vida mejor… aunque pronto descubrirá que todo será mucho peor.",
+    en: "A young citizen, tired of the cruel real world, decides to enter the criminal underworld, convinced he'll find a better life… but he'll soon discover that things are about to get much worse."
+  },
+  trailer: "https://youtu.be/kIFJM-qSEeo",
+  videos: [
+    { titulo: { es: "Tráiler oficial", en: "Official trailer" }, url: "https://youtu.be/kIFJM-qSEeo" },
+    { titulo: { es: "Gameplay", en: "Gameplay" }, url: "https://youtu.be/mKuvIe1vjfg" }
+  ]
+};
+
+const CIUDAD = {
+  imagen: "img/beyond-city.jpg",
+  titulo: { es: "Visita Beyond City", en: "Visit Beyond City" },
+  texto: {
+    es: "Una magnífica y verde urbe, conectada con la naturaleza… pero no te dejes engañar. En esta ciudad puedes encontrar la forma más baja de la sociedad.",
+    en: "A magnificent green metropolis, connected to nature… but don't be fooled. In this city you'll find the lowest of society."
+  }
+};
+
+const LUGARES = [
+  {
+    nombre: "Central City", imagen: "img/lugar1.jpg",
+    texto: { es: "El corazón de Beyond City, lleno de rascacielos, negocios lucrativos y todo tipo de gente.", en: "The heart of Beyond City, full of skyscrapers, lucrative businesses and all kinds of people." }
+  },
+  {
+    nombre: "Brookpine", imagen: "img/lugar2.jpg",
+    texto: { es: "Un pacífico pueblo a las afueras de la ciudad, ideal para refugiarse y planear futuros golpes.", en: "A peaceful town on the outskirts, perfect for lying low and planning your next job." }
+  },
+  {
+    nombre: "DeertrailPark", imagen: "img/lugar3.jpg",
+    texto: { es: "El mejor lugar para convivir con la naturaleza, lleno de pacíficos animales: el lugar ideal para pasar el rato.", en: "The best place to enjoy nature, full of peaceful animals: the perfect spot to hang out." }
+  },
+  {
+    nombre: "BlueWave Beach", imagen: "img/lugar4.jpg",
+    texto: { es: "Sin duda la playa con mejor reputación de la ciudad: es poco probable que te peguen un tiro aquí… ¿o no?", en: "Easily the city's most reputable beach: you're unlikely to get shot here… or are you?" }
+  }
+];
+
+const VACANTES = [
+  { es: "Artista 3D para edificios", en: "3D artist for buildings" },
+  { es: "Artista 3D para modelar personajes", en: "3D character artist" },
+  { es: "Animador 3D para cinemáticas y captura de movimiento", en: "3D animator for cutscenes and motion capture" },
+  { es: "Especialista en optimización de Unity", en: "Unity optimization specialist" },
+  { es: "Programador C# Unity", en: "Unity C# programmer" }
+];
+
+// Noticias (como el "Newswire"). Mientras esté vacío, la sección no aparece.
+// Ejemplo: { fecha: "2026-12-01", categoria: "Beyond The Limits", titulo: { es: "...", en: "..." }, imagen: "img/....jpg", url: "" }
+const NOVEDADES = [];
+/* ======================  Fin de lo que tienes que editar  ====================== */
+</script>
 </head>
 <body>
-  <!-- HEADER -->
-  <header>
-    <h1 class="logo-container">
-      <img src="logo.png" alt="FM Game Studio" class="fade-slide-zoom" />
-    </h1>
-
-    <nav>
-      <a href="#game" class="fade-slide-zoom">El Juego</a>
-      <a href="#locations" class="fade-slide-zoom">Lugares</a>
-      <a href="#jobs" class="fade-slide-zoom">Reclutamiento</a>
-      <a href="#contact" class="fade-slide-zoom">Contacto</a>
+  <header class="encabezado" id="encabezado">
+    <a class="marca" href="#inicio"><img id="logo-estudio" src="img/logo.png" alt="HardFMGames"></a>
+    <nav aria-label="Secciones">
+      <ul class="menu" id="menu">
+        <li><a href="#game" data-texto="juego"></a></li>
+        <li><a href="#locations" data-texto="lugares"></a></li>
+        <li><a href="#jobs" data-texto="reclutamiento"></a></li>
+        <li><a href="#contact" data-texto="contacto"></a></li>
+      </ul>
     </nav>
+    <div class="acciones">
+      <a class="pildora chica steam" id="steam-encabezado" href="#" target="_blank" rel="noopener"><img class="icono" src="img/steam.png" alt=""><span data-texto="comprar"></span></a>
+      <div class="idioma" role="group" aria-label="Idioma / Language">
+        <button type="button" data-idioma="es">ES</button>
+        <button type="button" data-idioma="en">EN</button>
+      </div>
+      <button type="button" class="boton-menu" id="boton-menu" aria-expanded="false" aria-controls="menu" data-etiqueta="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
   </header>
 
-  <!-- PORTADA -->
-  <div class="cover-container">
-    <div class="cover-left">
-      <img src="portada.png" alt="Imagen del juego" class="cover-img" />
-      <img src="logo-juego.png" alt="Logo del juego" class="cover-logo" />
-    </div>
+  <main id="inicio">
+    <section class="portada" id="portada" aria-roledescription="carrusel" aria-label="Destacados"></section>
 
-    <div class="cover-right">
-
-      <!-- CONTENEDOR DE STEAM + ITCH.IO -->
-      <div style="display:flex; flex-direction:column; align-items:center; gap:20px;">
-
-        <!-- BOTÓN DE STEAM -->
-        <a href="https://store.steampowered.com/app/3522660/Beyond_The_Limits/" target="_blank" class="btn buy-btn">
-          <img src="steam-logo.png" alt="Steam" class="steam-logo">
-          Comprar en Steam
-        </a>
-
-        <!-- IFRAME DE ITCH.IO -->
-        <iframe 
-  frameborder="0"
-  src="https://itch.io/embed/4141990?bg_color=000000&amp;fg_color=ffffff&amp;link_color=3270e1&amp;border_color=000000"
-  width="552"
-  height="167"
-  style="max-width:100%;">
-</iframe>
-
+    <section class="seccion" id="novedades" aria-labelledby="titulo-novedades" hidden>
+      <div class="titulo-seccion">
+        <h2 id="titulo-novedades" data-texto="novedades"></h2>
+        <div class="flechas" data-fila="fila-novedades"></div>
       </div>
-      <!-- FIN DEL CONTENEDOR -->
+      <div class="fila" id="fila-novedades"></div>
+    </section>
 
-    </div>
-  </div>
+    <!-- El juego (id="game": privacidad.html enlaza aquí) -->
+    <section class="juego" id="game" aria-label="Beyond The Limits"></section>
 
-  <!-- HERO / INTRO -->
-  <section class="hero fade-slide-zoom">
-    <p class="highlight">Un joven ciudadano, cansado del cruel mundo real, decide adentrarse en el mundo criminal, convencido de que encontrará una vida mejor… aunque pronto descubrirá que todo será mucho peor.</p>
-  </section>
-
-  <!-- SECCIÓN POSTAL ESTILO GTA -->
-  <section id="game" class="fade-slide-zoom game-postcard gta-style">
-    <h2>Visita Beyond City</h2>
-    <div class="postcard">
-        <img src="beyond-city.jpg" alt="Postal de Beyond City" class="postcard-img" />
-        <div class="postcard-text">
-            <p>Visita Beyond City: una magnífica y verde urbe, conectada con la naturaleza… pero no te dejes engañar. En esta ciudad puedes encontrar la forma más baja de la sociedad.</p>
-            <a href="https://store.steampowered.com/app/3522660/Beyond_The_Limits/" target="_blank" class="btn buy-btn">
-                <img src="steam-logo.png" alt="Steam" class="steam-logo"> Comprar en Steam
-            </a>
-        </div>
-    </div>
-  </section>
-<!-- TRAILERS Y GAMEPLAYS -->
-<section id="videos" class="fade-slide-zoom" style="padding: 60px 20px; text-align: center;">
-    <h2 style="font-size: 2.2em; margin-bottom: 20px;">Trailers y Gameplays</h2>
-    <p style="max-width: 700px; margin: 0 auto 40px;">
-        Aquí puedes ver los avances, cinemáticas y gameplays más recientes de <strong>Beyond The Limits</strong>.
-        Actualizados conforme avance el desarrollo.
-    </p>
-
-    <div style="
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 25px;
-        justify-content: center;
-    ">
-
-        <!-- Video 1 -->
-        <div style="background: #1a1a1a; padding: 15px; border-radius: 10px;">
-            <h3 style="margin-bottom: 10px;">Trailer Oficial</h3>
-            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px;">
-                <iframe
-                    src="https://www.youtube.com/embed/kIFJM-qSEeo"
-                    frameborder="0"
-                    allowfullscreen
-                    style="position: absolute; top:0; left:0; width:100%; height:100%; border-radius: 10px;">
-                </iframe>
-            </div>
-        </div>
-
-        <!-- Video 2 -->
-        <div style="background: #1a1a1a; padding: 15px; border-radius: 10px;">
-            <h3 style="margin-bottom: 10px;">Gameplay</h3>
-            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px;">
-                <iframe
-                    src="https://www.youtube.com/embed/mKuvIe1vjfg&t=1s"
-                    frameborder="0"
-                    allowfullscreen
-                    style="position: absolute; top:0; left:0; width:100%; height:100%; border-radius: 10px;">
-                </iframe>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-  <!-- SECCIÓN LUGARES DESTACADOS -->
-  <section id="locations" class="fade-slide-zoom">
-    <h2>Descubre Beyond City</h2>
-    <div class="locations-container">
-
-      <!-- Lugar 1 -->
-      <div class="location-card">
-        <div class="location-card-bg" style="background-image: url('fondo1.jpg');"></div>
-        <div class="location-info">
-          <img src="lugar1.jpg" alt="Central City" class="location-img" />
-          <h3>Central City</h3>
-          <p>El corazón de Beyond City, lleno de rascacielos, negocios lucrativos y todo tipo de gente.</p>
+    <!-- Beyond City -->
+    <section class="seccion" id="locations" aria-labelledby="titulo-ciudad">
+      <div class="postal">
+        <img id="postal-imagen" src="img/beyond-city.jpg" alt="Postal de Beyond City">
+        <div>
+          <h2 id="titulo-ciudad"></h2>
+          <p id="texto-ciudad"></p>
+          <div class="botones" id="botones-ciudad"></div>
         </div>
       </div>
-
-      <!-- Lugar 2 -->
-      <div class="location-card">
-        <div class="location-card-bg" style="background-image: url('fondo2.jpg');"></div>
-        <div class="location-info">
-          <img src="lugar2.jpg" alt="Brookpine" class="location-img" />
-          <h3>Brookpine</h3>
-          <p>Un pacifico pueblo a las afueras de la ciudad ideal para refugiarse y planear futuros golpes.</p>
-        </div>
+      <div class="titulo-seccion">
+        <h2 data-texto="descubre"></h2>
+        <div class="flechas" data-fila="fila-lugares"></div>
       </div>
+      <div class="fila lugares" id="fila-lugares"></div>
+    </section>
 
-      <!-- Lugar 3 -->
-      <div class="location-card">
-        <div class="location-card-bg" style="background-image: url('fondo3.jpg');"></div>
-        <div class="location-info">
-          <img src="lugar3.jpg" alt="DeertrailPark" class="location-img" />
-          <h3>DeertrailPark</h3>
-          <p>El mejor lugar para convivir con la naturaleza llena de pacíficos animales, el lugar ideal para pasar el rato.</p>
-        </div>
+    <section class="seccion" id="jobs" aria-labelledby="titulo-reclutamiento">
+      <div class="titulo-seccion">
+        <h2 id="titulo-reclutamiento" data-texto="reclutamientoTitulo"></h2>
+        <div class="flechas" data-fila="fila-vacantes"></div>
       </div>
+      <p class="nota-seccion" data-texto="reclutamientoTexto"></p>
+      <div class="fila vacantes" id="fila-vacantes"></div>
+    </section>
 
-      <!-- Lugar 4 -->
-      <div class="location-card">
-        <div class="location-card-bg" style="background-image: url('fondo4.jpg');"></div>
-        <div class="location-info">
-          <img src="lugar4.jpg" alt="BlueWave Beach" class="location-img" />
-          <h3>BlueWave Beach</h3>
-          <p>Sin duda la playa con mejor reputación de la ciudad, es poco probable que te peguen un tiro aquí… o no?</p>
-        </div>
+    <!-- Contacto (id="contact": privacidad.html enlaza aquí) -->
+    <section class="contacto" id="contact" aria-labelledby="titulo-contacto">
+      <div class="intro">
+        <h2 id="titulo-contacto" data-texto="contactoTitulo"></h2>
+        <p data-texto="contactoTexto"></p>
+        <div class="botones" id="botones-contacto"></div>
       </div>
+      <form class="formulario" id="formulario" method="POST">
+        <div class="doble">
+          <label><span data-texto="campoNombre"></span><input type="text" name="name" autocomplete="name" required></label>
+          <label><span data-texto="campoCorreo"></span><input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <label><span data-texto="campoPuesto"></span><select name="puesto" id="campo-puesto"></select></label>
+        <label><span data-texto="campoPortafolio"></span><input type="url" name="portafolio" placeholder="https://"></label>
+        <label><span data-texto="campoMensaje"></span><textarea name="message" required></textarea></label>
+        <button type="submit" class="pildora" data-texto="enviar"></button>
+      </form>
+    </section>
+  </main>
 
-    </div>
-  </section>
+  <footer class="pie">
+    <img id="logo-pie" src="img/logo.png" alt="HardFMGames">
+    <nav aria-label="Enlaces" id="enlaces-pie"></nav>
+    <span id="derechos"></span>
+  </footer>
 
-  <!-- (QUITÉ LA SECCIÓN ITCH.IO DE ABAJO PARA NO DUPLICARLA) -->
+  <dialog class="visor" id="visor">
+    <button type="button" class="cerrar" id="cerrar-visor" data-etiqueta="cerrar">&times;</button>
+    <div class="marco" id="marco-visor"></div>
+  </dialog>
 
-  <!-- RECLUTAMIENTO -->
-  <section id="jobs" class="fade-slide-zoom">
-    <h2>Reclutamiento</h2>
-    <p>Estamos buscando:</p>
-    <ul>
-      <li>Artista 3D para edificios</li>
-      <li>Artista 3D para modelar personajes</li>
-      <li>Animador 3D para cinematicas y captura de movimiento</li>
-      <li>Especialista en optimizacion de Unity</li>
-      <li>programador C# Unity</li>
-    </ul>
-    <a href="#contact" class="btn fade-slide-zoom">¡Aplica ahora!</a>
-  </section>
+<script>
+  const UI = {
+    es: {
+      juego: "El juego", lugares: "Lugares", reclutamiento: "Reclutamiento", contacto: "Contacto", novedades: "Novedades",
+      comprar: "Comprar en Steam", verTrailer: "Ver tráiler", videos: "Trailers y gameplays", disponible: "Consíguelo",
+      descubre: "Descubre Beyond City",
+      reclutamientoTitulo: "Únete al equipo", reclutamientoTexto: "Estamos buscando gente para seguir construyendo Beyond The Limits. Si te interesa un puesto, mándanos tu portafolio.",
+      aplicar: "Aplicar",
+      contactoTitulo: "Contáctanos", contactoTexto: "Para aplicar a un puesto, proponer una colaboración o cualquier duda sobre nuestros juegos.",
+      campoNombre: "Tu nombre", campoCorreo: "Tu correo", campoPuesto: "Puesto", campoPortafolio: "Portafolio o enlace a tu trabajo (opcional)",
+      campoMensaje: "Cuéntanos sobre ti", enviar: "Enviar", otro: "Otro / colaboración",
+      derechos: "Todos los derechos reservados.",
+      pausar: "Pausar", reanudar: "Reanudar", diapositiva: "Ir a la diapositiva", anterior: "Anterior", siguiente: "Siguiente",
+      menu: "Menú", cerrar: "Cerrar", verVideo: "Ver video"
+    },
+    en: {
+      juego: "The game", lugares: "Places", reclutamiento: "Careers", contacto: "Contact", novedades: "News",
+      comprar: "Buy on Steam", verTrailer: "Watch trailer", videos: "Trailers and gameplay", disponible: "Get it",
+      descubre: "Discover Beyond City",
+      reclutamientoTitulo: "Join the team", reclutamientoTexto: "We're looking for people to keep building Beyond The Limits. If a role fits you, send us your portfolio.",
+      aplicar: "Apply",
+      contactoTitulo: "Contact us", contactoTexto: "To apply for a role, propose a collaboration, or ask anything about our games.",
+      campoNombre: "Your name", campoCorreo: "Your email", campoPuesto: "Role", campoPortafolio: "Portfolio or link to your work (optional)",
+      campoMensaje: "Tell us about yourself", enviar: "Send", otro: "Other / collaboration",
+      derechos: "All rights reserved.",
+      pausar: "Pause", reanudar: "Resume", diapositiva: "Go to slide", anterior: "Previous", siguiente: "Next",
+      menu: "Menu", cerrar: "Close", verVideo: "Watch video"
+    }
+  };
+  const ICONO = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',
+    pausa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>',
+    izquierda: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    derecha: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  const DURACION_DIAPOSITIVA = 7; // segundos
+  const pocoMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  <!-- CONTACTO -->
-  <section id="contact" class="fade-slide-zoom">
-    <h2>Contáctanos</h2>
-    <form action="https://formspree.io/f/xnnzdgdg" method="POST">
-      <input type="text" name="name" placeholder="Tu nombre" required />
-      <input type="email" name="email" placeholder="Tu correo" required />
-      <textarea name="message" placeholder="Cuéntanos sobre ti" required></textarea>
-      <button type="submit">Enviar</button>
-    </form>
-  </section>
+  let idioma = "es";
+  let diapositiva = 0;
+  let pausado = pocoMovimiento;
 
-  <!-- FOOTER -->
-  <footer class="fade-slide-zoom">
-  <p>&copy; 2025 HardFMGames - Todos los derechos reservados</p>
-  <a href="privacidad.html" class="btn">Aviso de Privacidad de MathBlazeQuiz</a>
-</footer>
+  const escapar = texto => String(texto ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function t(valor) {
+    if (valor == null) return "";
+    if (typeof valor === "string" || Array.isArray(valor)) return valor;
+    return valor[idioma] || valor.es || "";
+  }
+  const textos = () => UI[idioma];
+  const youtube = url => (String(url).match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/)([\w-]{11})/) || [])[1];
+  const externo = url => /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "";
+  const fondo = imagen => imagen
+    ? '<div class="fondo" style="background-image:url(\'' + escapar(imagen) + '\')"></div>'
+    : '<div class="fondo vacio"></div>';
 
+  // Un botón de los datos: abre un video o va a un enlace.
+  function boton(b, clase) {
+    const texto = escapar(t(b.texto));
+    if (b.video) return '<button type="button" class="pildora ' + clase + '" data-video="' + escapar(b.video) + '">' + ICONO.play + texto + "</button>";
+    const icono = b.steam ? '<img class="icono" src="img/steam.png" alt="">' : "";
+    return '<a class="pildora ' + clase + '" href="' + escapar(b.url) + '"' + externo(b.url) + ">" + icono + texto + "</a>";
+  }
+
+  // --- Portada (carrusel) -----------------------------------------------------------------
+  function pintarPortada() {
+    const tx = textos();
+    const diapositivas = PORTADA.map(d =>
+      '<div class="diapositiva" style="--acento:' + escapar(d.color || "#ffa64d") + '" aria-roledescription="diapositiva">' +
+        fondo(d.fondo) +
+        '<div class="contenido-portada">' +
+          (d.logo ? '<img class="logo-juego" src="' + escapar(d.logo) + '" alt="">' : "") +
+          '<p class="ceja">' + escapar(d.ceja) + "</p>" +
+          "<h2>" + escapar(t(d.titulo)) + "</h2>" +
+          (t(d.texto) ? '<p class="texto">' + escapar(t(d.texto)) + "</p>" : "") +
+          '<div class="botones">' + (d.botones || []).map((b, i) => boton(b, i === 0 ? "" : "contorno")).join("") + "</div>" +
+        "</div></div>");
+
+    const controles = diapositivas.length > 1
+      ? '<div class="controles"><button type="button" class="pausa" id="pausa"></button>' +
+        diapositivas.map((_, i) => '<button type="button" class="barra" data-diapositiva="' + i + '" aria-label="' +
+          escapar(tx.diapositiva + " " + (i + 1)) + '"><span><i></i></span></button>').join("") + "</div>"
+      : "";
+    const portada = document.getElementById("portada");
+    portada.style.setProperty("--duracion", DURACION_DIAPOSITIVA + "s");
+    portada.innerHTML = diapositivas.join("") + controles;
+    mostrarDiapositiva(Math.min(diapositiva, diapositivas.length - 1));
+  }
+
+  function mostrarDiapositiva(i) {
+    const portada = document.getElementById("portada");
+    const todas = portada.querySelectorAll(".diapositiva");
+    if (!todas.length) return;
+    diapositiva = (i + todas.length) % todas.length;
+    todas.forEach((d, n) => { d.classList.toggle("activa", n === diapositiva); d.setAttribute("aria-hidden", String(n !== diapositiva)); d.inert = n !== diapositiva; });
+    portada.querySelectorAll(".barra").forEach((b, n) => {
+      b.classList.remove("activa");
+      b.classList.toggle("vista", n < diapositiva);
+      b.setAttribute("aria-current", String(n === diapositiva));
+    });
+    const activa = portada.querySelector('.barra[data-diapositiva="' + diapositiva + '"]');
+    if (activa) { void activa.offsetWidth; activa.classList.add("activa"); }
+    actualizarPausa();
+  }
+
+  function actualizarPausa() {
+    document.getElementById("portada").classList.toggle("pausada", pausado);
+    const b = document.getElementById("pausa");
+    if (!b) return;
+    b.innerHTML = pausado ? ICONO.play : ICONO.pausa;
+    b.setAttribute("aria-label", pausado ? textos().reanudar : textos().pausar);
+  }
+
+  // --- Novedades ---------------------------------------------------------------------
+  function pintarNovedades() {
+    const lista = NOVEDADES.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).slice(0, 5);
+    document.getElementById("novedades").hidden = lista.length === 0;
+    document.getElementById("fila-novedades").innerHTML = lista.map(n => {
+      const destino = n.url || "#game";
+      const d = n.fecha ? new Date(n.fecha + "T12:00:00") : null;
+      return '<a class="noticia" href="' + escapar(destino) + '"' + externo(destino) + ">" +
+        '<div class="imagen">' + (n.imagen ? '<img src="' + escapar(n.imagen) + '" alt="" loading="lazy">' : '<div class="relleno">' + escapar(n.categoria) + "</div>") + "</div>" +
+        '<p class="categoria">' + escapar(n.categoria) + "</p><h3>" + escapar(t(n.titulo)) + "</h3>" +
+        (d && !isNaN(d) ? "<time>" + d.toLocaleDateString(idioma === "es" ? "es-MX" : "en-US", { year: "numeric", month: "long", day: "numeric" }) + "</time>" : "") + "</a>";
+    }).join("");
+  }
+
+  // --- El juego -----------------------------------------------------------------------------
+  function pintarJuego() {
+    const tx = textos();
+    const j = JUEGO;
+    const videos = (j.videos || []).map(v => {
+      const id = youtube(v.url);
+      return '<button type="button" class="video-tarjeta" data-video="' + escapar(v.url) + '">' +
+        '<div class="imagen">' + (id ? '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy">' : "") +
+        '<span class="play">' + ICONO.play + "</span></div><h4>" + escapar(t(v.titulo)) + "</h4></button>";
+    }).join("");
+
+    let detalle = "";
+    if (videos)
+      detalle += '<div class="titulo-fila"><h3>' + escapar(tx.videos) + '</h3><div class="flechas" data-fila="fila-videos"></div></div>' +
+        '<div class="fila" id="fila-videos">' + videos + "</div>";
+    if (ESTUDIO.steam || ESTUDIO.itchEmbed)
+      detalle += '<div class="titulo-fila"><h3>' + escapar(tx.disponible) + "</h3></div>" +
+        '<div class="conseguir">' +
+          (ESTUDIO.steam ? '<a class="pildora" href="' + escapar(ESTUDIO.steam) + '" target="_blank" rel="noopener"><img class="icono" src="img/steam.png" alt="">' + escapar(tx.comprar) + "</a>" : "") +
+          (ESTUDIO.itchEmbed ? '<iframe src="' + escapar(ESTUDIO.itchEmbed) + '" title="Beyond The Limits en itch.io" loading="lazy"></iframe>' : "") +
+        "</div>";
+
+    const seccion = document.getElementById("game");
+    seccion.style.setProperty("--acento", j.color || "#ffa64d");
+    seccion.innerHTML =
+      '<div class="escenario">' + fondo(j.fondo) +
+        '<div class="contenido">' +
+          '<p class="etiqueta">' + escapar(t(j.etiqueta)) + "</p>" +
+          "<h2>" + (j.logo ? '<img src="' + escapar(j.logo) + '" alt="' + escapar(j.titulo) + '">' : escapar(j.titulo)) + "</h2>" +
+          '<p class="resumen">' + escapar(t(j.historia)) + "</p>" +
+          '<div class="botones">' +
+            (j.trailer ? '<button type="button" class="pildora blanca" data-video="' + escapar(j.trailer) + '">' + ICONO.play + escapar(tx.verTrailer) + "</button>" : "") +
+            (ESTUDIO.steam ? '<a class="pildora contorno" href="' + escapar(ESTUDIO.steam) + '" target="_blank" rel="noopener">' + escapar(tx.comprar) + "</a>" : "") +
+          "</div>" +
+        "</div></div>" +
+      (detalle ? '<div class="detalle">' + detalle + "</div>" : "");
+  }
+
+  // --- Beyond City ---------------------------------------------------------------------------
+  function pintarCiudad() {
+    const tx = textos();
+    document.getElementById("postal-imagen").src = CIUDAD.imagen;
+    document.getElementById("titulo-ciudad").textContent = t(CIUDAD.titulo);
+    document.getElementById("texto-ciudad").textContent = t(CIUDAD.texto);
+    document.getElementById("botones-ciudad").innerHTML = ESTUDIO.steam
+      ? '<a class="pildora" style="--acento:#ffb866" href="' + escapar(ESTUDIO.steam) + '" target="_blank" rel="noopener"><img class="icono" src="img/steam.png" alt="">' + escapar(tx.comprar) + "</a>" : "";
+    document.getElementById("fila-lugares").innerHTML = LUGARES.map(l =>
+      '<article class="lugar"><div class="imagen"><img src="' + escapar(l.imagen) + '" alt="' + escapar(l.nombre) + '" loading="lazy"></div>' +
+      "<h3>" + escapar(l.nombre) + "</h3><p>" + escapar(t(l.texto)) + "</p></article>").join("");
+  }
+
+  // --- Reclutamiento, contacto y pie -------------------------------------------------------------
+  function pintarReclutamiento() {
+    const tx = textos();
+    document.getElementById("jobs").hidden = VACANTES.length === 0;
+    document.getElementById("fila-vacantes").innerHTML = VACANTES.map((v, i) =>
+      '<article class="vacante"><h3>' + escapar(t(v)) + "</h3>" +
+      '<div><a class="pildora chica" href="#contact" data-puesto="' + i + '">' + escapar(tx.aplicar) + "</a></div></article>").join("");
+
+    const seleccion = document.getElementById("campo-puesto");
+    const indice = seleccion.selectedIndex;
+    seleccion.innerHTML = VACANTES.map(v => "<option>" + escapar(t(v)) + "</option>").join("") + "<option>" + escapar(tx.otro) + "</option>";
+    seleccion.selectedIndex = indice >= 0 ? indice : 0;
+    document.getElementById("formulario").action = ESTUDIO.formspree;
+
+    let botones = "";
+    if (ESTUDIO.correo) botones += '<a class="pildora contorno" href="mailto:' + escapar(ESTUDIO.correo) + '">' + escapar(ESTUDIO.correo) + "</a>";
+    (ESTUDIO.redes || []).filter(r => r.url).forEach(r => { botones += '<a class="pildora contorno" href="' + escapar(r.url) + '" target="_blank" rel="noopener">' + escapar(r.nombre) + "</a>"; });
+    document.getElementById("botones-contacto").innerHTML = botones;
+
+    let pie = "";
+    if (ESTUDIO.steam) pie += '<a href="' + escapar(ESTUDIO.steam) + '" target="_blank" rel="noopener">Steam</a>';
+    (ESTUDIO.redes || []).filter(r => r.url).forEach(r => { pie += '<a href="' + escapar(r.url) + '" target="_blank" rel="noopener">' + escapar(r.nombre) + "</a>"; });
+    if (ESTUDIO.privacidad && ESTUDIO.privacidad.url) pie += '<a href="' + escapar(ESTUDIO.privacidad.url) + '">' + escapar(t(ESTUDIO.privacidad.texto)) + "</a>";
+    document.getElementById("enlaces-pie").innerHTML = pie;
+    document.getElementById("derechos").textContent = "© " + new Date().getFullYear() + " " + ESTUDIO.nombre + ". " + tx.derechos;
+  }
+
+  function pintarFlechas() {
+    document.querySelectorAll(".flechas[data-fila]").forEach(flechas => {
+      const fila = document.getElementById(flechas.dataset.fila);
+      if (!fila) return;
+      flechas.innerHTML = '<button type="button" data-mover="-1" aria-label="' + escapar(textos().anterior) + '">' + ICONO.izquierda + "</button>" +
+        '<button type="button" data-mover="1" aria-label="' + escapar(textos().siguiente) + '">' + ICONO.derecha + "</button>";
+      const actualizar = () => {
+        const [izq, der] = flechas.querySelectorAll("button");
+        izq.disabled = fila.scrollLeft <= 2;
+        der.disabled = fila.scrollLeft + fila.clientWidth >= fila.scrollWidth - 2;
+        flechas.hidden = fila.scrollWidth <= fila.clientWidth + 2;
+      };
+      fila.addEventListener("scroll", actualizar, { passive: true });
+      flechas.addEventListener("click", e => {
+        const b = e.target.closest("button");
+        if (b) fila.scrollBy({ left: Number(b.dataset.mover) * fila.clientWidth * 0.85, behavior: pocoMovimiento ? "auto" : "smooth" });
+      });
+      actualizar();
+    });
+  }
+
+  function pintar() {
+    const tx = textos();
+    document.documentElement.lang = idioma;
+    document.querySelectorAll("[data-texto]").forEach(el => { el.textContent = tx[el.dataset.texto]; });
+    document.querySelectorAll("[data-etiqueta]").forEach(el => el.setAttribute("aria-label", tx[el.dataset.etiqueta]));
+    document.querySelectorAll("[data-idioma]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.idioma === idioma)));
+    document.getElementById("logo-estudio").src = ESTUDIO.logo;
+    document.getElementById("logo-pie").src = ESTUDIO.logo;
+    const steam = document.getElementById("steam-encabezado");
+    steam.href = ESTUDIO.steam || "#";
+    steam.hidden = !ESTUDIO.steam;
+    pintarPortada();
+    pintarNovedades();
+    pintarJuego();
+    pintarCiudad();
+    pintarReclutamiento();
+    pintarFlechas();
+  }
+
+  // --- Eventos ---------------------------------------------------------------------
+  const visor = document.getElementById("visor");
+  const marcoVisor = document.getElementById("marco-visor");
+  function abrirVisor(html) {
+    marcoVisor.innerHTML = html;
+    if (typeof visor.showModal === "function") visor.showModal(); else visor.setAttribute("open", "");
+  }
+  function cerrarVisor() { marcoVisor.innerHTML = ""; if (visor.open) visor.close(); }
+  visor.addEventListener("close", () => { marcoVisor.innerHTML = ""; });
+  visor.addEventListener("click", e => { if (e.target === visor) cerrarVisor(); });
+  document.getElementById("cerrar-visor").addEventListener("click", cerrarVisor);
+
+  document.addEventListener("click", e => {
+    const video = e.target.closest("[data-video]");
+    if (video) {
+      const id = youtube(video.dataset.video);
+      pausado = true; actualizarPausa();
+      abrirVisor(id
+        ? '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1" title="' + escapar(textos().verVideo) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+        : '<video src="' + escapar(video.dataset.video) + '" controls autoplay></video>');
+      return;
+    }
+    const puesto = e.target.closest("[data-puesto]");
+    if (puesto) document.getElementById("campo-puesto").selectedIndex = Number(puesto.dataset.puesto);
+    const barra = e.target.closest(".barra");
+    if (barra) { mostrarDiapositiva(Number(barra.dataset.diapositiva)); return; }
+    if (e.target.closest("#pausa")) { pausado = !pausado; actualizarPausa(); return; }
+    if (e.target.closest(".menu a")) cerrarMenu();
+  });
+
+  document.getElementById("portada").addEventListener("animationend", e => {
+    if (e.animationName === "llenar" && !pausado) mostrarDiapositiva(diapositiva + 1);
+  });
+
+  const encabezado = document.getElementById("encabezado");
+  const alDesplazar = () => encabezado.classList.toggle("solido", window.scrollY > 40);
+  window.addEventListener("scroll", alDesplazar, { passive: true });
+  alDesplazar();
+
+  const menu = document.getElementById("menu");
+  const botonMenu = document.getElementById("boton-menu");
+  function cerrarMenu() { menu.classList.remove("abierto"); botonMenu.setAttribute("aria-expanded", "false"); }
+  botonMenu.addEventListener("click", () => {
+    const abierto = menu.classList.toggle("abierto");
+    botonMenu.setAttribute("aria-expanded", String(abierto));
+  });
+
+  document.querySelectorAll("[data-idioma]").forEach(b => b.addEventListener("click", () => {
+    idioma = b.dataset.idioma;
+    try { localStorage.setItem("idioma", idioma); } catch (err) {}
+    pintar();
+  }));
+  try { idioma = localStorage.getItem("idioma") || ""; } catch (err) { idioma = ""; }
+  if (!UI[idioma]) idioma = (navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en";
+
+  pintar();
+</script>
 </body>
 </html>
-
